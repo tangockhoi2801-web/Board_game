@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b2b">
+  <meta name="description" content="VIEQUEST - khám phá lịch sử và văn hóa địa phương qua những nhiệm vụ tương tác.">
+  <title>VIEQUEST — Mật mã di sản</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-view="explore" aria-label="VIEQUEST trang chủ">
+        <span class="brand-mark">V</span>
+        <span><strong>VIEQUEST</strong><small>HỌC QUA KHÁM PHÁ</small></span>
+      </a>
+
+      <div class="profile-card">
+        <div class="avatar">K</div>
+        <div class="profile-copy">
+          <strong>Nhà thám hiểm</strong>
+          <span id="level-label">Cấp 1 · Người mới</span>
+        </div>
+        <span class="profile-spark">✦</span>
+      </div>
+
+      <p class="nav-label">KHÁM PHÁ</p>
+      <nav class="side-nav" aria-label="Điều hướng chính">
+        <button class="nav-item active" data-view="explore"><span class="nav-icon">⌂</span> Tổng quan</button>
+        <button class="nav-item" data-view="map"><span class="nav-icon">⌖</span> Bản đồ di sản</button>
+        <button class="nav-item" data-view="library"><span class="nav-icon">▤</span> Thư viện kiến thức</button>
+        <button class="nav-item" data-view="classroom"><span class="nav-icon">▦</span> Góc lớp học</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="daily-card">
+          <div class="daily-icon">✧</div>
+          <strong>Nhiệm vụ hôm nay</strong>
+          <p>Hoàn thành một thử thách để duy trì hành trình khám phá.</p>
+          <button class="text-button" data-action="daily-quest">Nhận nhiệm vụ <span>↗</span></button>
+        </div>
+        <div class="sidebar-foot"><span class="status-dot"></span> Bản thử nghiệm 1.0</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Mở menu">☰</button>
+        <div class="breadcrumb"><span>VIEQUEST</span><b>/</b><strong id="breadcrumb-current">Tổng quan</strong></div>
+        <div class="top-actions">
+          <div class="streak-chip"><span>✦</span><strong id="xp-total">0 XP</strong></div>
+          <button class="icon-button" id="help-button" aria-label="Hướng dẫn">?</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-explore">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> HÀNH TRÌNH CỦA BẠN</p>
+            <h1>Lịch sử không nằm yên<br><em>trong trang sách.</em></h1>
+            <p class="lead">Mở khóa những câu chuyện địa phương qua câu đố, manh mối và thử thách tương tác.</p>
+          </div>
+          <div class="welcome-stamp"><span>✦</span><small>LEARN<br>BY PLAY</small></div>
+        </div>
+
+        <section class="feature-panel">
+          <div class="feature-copy">
+            <span class="feature-kicker">CHƯƠNG NỔI BẬT · QUẢNG NINH</span>
+            <h2>Dấu chân di sản<br>miền Đông Bắc</h2>
+            <p>Từ non thiêng Yên Tử đến kỳ quan đá vôi Hạ Long, khám phá những lớp câu chuyện được lưu giữ trong cảnh quan và văn hóa.</p>
+            <div class="feature-meta"><span>◷ 15–20 phút</span><span>◎ 2 hành trình</span><span>✦ Người mới</span></div>
+            <button class="primary-button" data-action="start-feature">Bắt đầu khám phá <span>→</span></button>
+          </div>
+          <div class="feature-art" aria-hidden="true">
+            <div class="art-sun"></div><div class="art-moon"></div>
+            <div class="art-mountain mountain-back"></div><div class="art-mountain mountain-mid"></div><div class="art-mountain mountain-front"></div>
+            <div class="art-water"></div><div class="art-island island-one"></div><div class="art-island island-two"></div>
+            <div class="art-path"><span>01</span><span>02</span><span>03</span></div>
+            <div class="art-caption">NORTH EAST<br><strong>VIET NAM</strong></div>
+          </div>
+          <div class="feature-index">01 <i>/</i> 02</div>
+        </section>
+
+        <div class="section-heading">
+          <div><p class="eyebrow">CHỌN HÀNH TRÌNH</p><h2>Những câu chuyện đang chờ</h2></div>
+          <button class="ghost-button" data-view="map">Xem bản đồ <span>↗</span></button>
+        </div>
+
+        <div class="quest-grid" id="quest-grid"></div>
+
+        <section class="bottom-grid">
+          <div class="progress-panel">
+            <div class="panel-heading"><div><p class="eyebrow">TIẾN TRÌNH</p><h3>Hồ sơ nhà thám hiểm</h3></div><span class="panel-symbol">✧</span></div>
+            <div class="progress-row">
+              <div class="progress-ring" id="progress-ring"><span id="progress-percent">0%</span></div>
+              <div class="progress-details"><strong id="progress-title">Bắt đầu hành trình</strong><p id="progress-description">Hoàn thành nhiệm vụ đầu tiên để ghi dấu khám phá của bạn.</p><div class="mini-progress"><span id="progress-bar"></span></div><small id="progress-count">0/6 thử thách hoàn thành</small></div>
+            </div>
+          </div>
+          <div class="quote-panel">
+            <span class="quote-mark">“</span>
+            <blockquote>Mỗi vùng đất đều có một câu chuyện. Điều quan trọng là ta có chịu dừng lại để lắng nghe.</blockquote>
+            <span class="quote-caption">TƯ DUY KHÁM PHÁ · VIEQUEST</span>
+          </div>
+        </section>
+      </section>
+
+      <section class="view" id="view-map">
+        <div class="page-intro">
+          <p class="eyebrow"><span class="eyebrow-line"></span> ATLAS OF STORIES</p>
+          <h1>Bản đồ <em>di sản</em></h1>
+          <p class="lead">Chọn một điểm đến để mở khóa câu chuyện, thử thách và tư liệu đã được biên soạn.</p>
+        </div>
+        <div class="map-layout">
+          <div class="illustrated-map">
+            <div class="map-label map-label-top">VIỆT NAM · MIỀN DI SẢN</div>
+            <div class="map-contour contour-a"></div><div class="map-contour contour-b"></div>
+            <div class="map-river"></div>
+            <button class="map-pin pin-yentu" data-quest="yentu"><span class="pin-dot"></span><span class="pin-label"><b>01</b> Yên Tử</span></button>
+            <button class="map-pin pin-halong" data-quest="halong"><span class="pin-dot"></span><span class="pin-label"><b>02</b> Hạ Long</span></button>
+            <div class="map-compass">N<br><b>✦</b></div>
+            <div class="map-scale">BẢN ĐỒ KHÁM PHÁ<br><small>VỊ TRÍ MINH HỌA</small></div>
+          </div>
+          <div class="map-side">
+            <div class="map-side-head"><span class="small-tag">KHU VỰC 01</span><span class="available-dot">● 2 điểm mở</span></div>
+            <h2>Quảng Ninh</h2>
+            <p class="muted">Vùng đất giao thoa giữa cảnh quan thiên nhiên, lịch sử và đời sống văn hóa.</p>
+            <div id="map-quest-list" class="map-quest-list"></div>
+            <div class="map-note"><span>i</span><p>Bản đồ là sơ đồ trải nghiệm, không dùng để chỉ đường hoặc định vị ngoài thực địa.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-library">
+        <div class="page-intro">
+          <p class="eyebrow"><span class="eyebrow-line"></span> KNOWLEDGE ARCHIVE</p>
+          <h1>Thư viện <em>kiến thức</em></h1>
+          <p class="lead">Những mảnh tư liệu đứng sau mỗi thử thách. Đọc, đối chiếu và khám phá sâu hơn.</p>
+        </div>
+        <div class="library-toolbar">
+          <div class="search-box"><span>⌕</span><input id="library-search" type="search" placeholder="Tìm địa danh, chủ đề, nhân vật..." aria-label="Tìm thư viện"></div>
+          <div class="filter-tabs"><button class="filter-tab active" data-filter="all">Tất cả</button><button class="filter-tab" data-filter="history">Lịch sử</button><button class="filter-tab" data-filter="heritage">Di sản</button></div>
+        </div>
+        <div class="library-grid" id="library-grid"></div>
+      </section>
+
+      <section class="view" id="view-classroom">
+        <div class="page-intro">
+          <p class="eyebrow"><span class="eyebrow-line"></span> TEACHER SPACE</p>
+          <h1>Góc <em>lớp học</em></h1>
+          <p class="lead">Một bảng theo dõi mẫu dành cho giáo viên muốn dùng trò chơi trong tiết học lịch sử địa phương.</p>
+        </div>
+        <div class="classroom-banner"><div><span class="feature-kicker">DÀNH CHO GIÁO VIÊN</span><h2>Biến một tiết học<br>thành hành trình khám phá.</h2><p>Tạo hoạt động, giao nhiệm vụ và quan sát tiến trình học tập.</p></div><div class="classroom-illustration">▤<span>✦</span></div></div>
+        <div class="stats-grid">
+          <div class="stat-card"><span>THỬ THÁCH ĐÃ HOÀN THÀNH</span><strong id="stat-completed">0</strong><small>Trên thiết bị hiện tại</small></div>
+          <div class="stat-card"><span>ĐIỂM KINH NGHIỆM</span><strong id="stat-xp">0</strong><small>XP tích lũy</small></div>
+          <div class="stat-card"><span>THẺ KIẾN THỨC</span><strong id="stat-cards">0</strong><small>Đã mở khóa</small></div>
+        </div>
+        <div class="teacher-grid">
+          <div class="teacher-card"><div class="panel-heading"><div><p class="eyebrow">GỢI Ý TỔ CHỨC</p><h3>Một hoạt động 20 phút</h3></div><span class="panel-symbol">✎</span></div><ol class="lesson-steps"><li><b>3 phút</b><span>Giới thiệu câu chuyện và mục tiêu học tập.</span></li><li><b>12 phút</b><span>Học sinh chơi theo nhóm, giải các manh mối.</span></li><li><b>5 phút</b><span>Thảo luận tư liệu, phân biệt sự kiện và giả thuyết.</span></li></ol></div>
+          <div class="teacher-card"><div class="panel-heading"><div><p class="eyebrow">DỮ LIỆU CÁ NHÂN</p><h3>Quản lý tiến trình</h3></div><span class="panel-symbol">↗</span></div><p class="muted">Bản demo lưu tiến trình trong trình duyệt hiện tại. Chưa có tài khoản, lớp học trực tuyến hoặc đồng bộ nhiều thiết bị.</p><button class="secondary-button" id="export-progress">Xuất tiến trình CSV <span>↓</span></button><button class="text-button danger-text" id="reset-progress">Đặt lại dữ liệu demo</button></div>
+        </div>
+        <div class="source-notice"><strong>Lưu ý về học liệu</strong><p>Nội dung hiện là mẫu minh họa, có liên kết tới nguồn UNESCO. Trước khi dùng chính thức trong nhà trường, cần được giáo viên và chuyên gia lịch sử địa phương thẩm định, bổ sung nguồn tiếng Việt và xác định mục tiêu học tập.</p></div>
+      </section>
+
+      <footer class="app-footer"><span>© 2026 VIEQUEST · LEARN BY EXPLORING</span><span>Được tạo để khám phá, không thay thế tư liệu chuyên môn.</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="game-modal" aria-hidden="true">
+    <section class="game-modal" role="dialog" aria-modal="true" aria-labelledby="game-title">
+      <div class="game-top"><span class="modal-kicker" id="game-kicker">CHAPTER 01 · QUEST</span><button class="icon-button close-modal" id="close-game" aria-label="Đóng">×</button></div>
+      <div class="game-progress"><span id="game-progress-fill"></span></div>
+      <div id="game-content"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
